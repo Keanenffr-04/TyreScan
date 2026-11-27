@@ -1,0 +1,227 @@
+# =============================================================================
+# .gitignore: TyreScan main repository
+# =============================================================================
+# Document status: Approved replacement — not the original recovered file.
+#
+# Notes:
+# - The Android/Kotlin entries are included because that environment is
+#   PROPOSED. No final technology stack has been approved. [TO BE CONFIRMED]
+# - TyreScan TreadLab lives in its own separate repository and is not
+#   covered by this file.
+# - .gitignore only affects files Git is not already tracking. If a sensitive
+#   file was ever committed, ignoring it later does not remove it from history.
+# - Folder names used for private data below are PROPOSED placeholders.
+#   [TO BE CONFIRMED] Replace them with the names actually used.
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# 1. Credentials, API keys, tokens, passwords and environment files
+# -----------------------------------------------------------------------------
+# Never publish secrets. Rotate any secret that has ever been committed.
+.env
+.env.*
+!.env.example
+!.env.template
+*.env
+secrets/
+secret/
+*.secret
+*.secrets
+secrets.properties
+credentials.json
+credentials.*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*_rsa
+*_ed25519
+*_dsa
+*_ecdsa
+*.token
+.npmrc
+.netrc
+
+# Cloud backend configuration (PROPOSED: Firebase or Supabase, final choice
+# pending research and approval). These files can contain project identifiers
+# and API keys. Ignored by default until the owner decides whether any of them
+# is safe to publish. [TO BE CONFIRMED]
+google-services.json
+GoogleService-Info.plist
+firebase-adminsdk*.json
+service-account*.json
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+
+
+# -----------------------------------------------------------------------------
+# 2. Android local configuration and signing files
+# -----------------------------------------------------------------------------
+# local.properties holds machine-specific SDK paths (and sometimes keys).
+local.properties
+
+# Signing material. Losing control of these allows others to sign apps as you.
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+release-signing.*
+*.p8
+*.mobileprovision
+
+
+# -----------------------------------------------------------------------------
+# 3. IDE settings and temporary operating-system files
+# -----------------------------------------------------------------------------
+# Android Studio / IntelliJ
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+
+# Visual Studio Code
+.vscode/
+
+# Other editors and swap/backup files
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.directory
+.Trash-*
+
+
+# -----------------------------------------------------------------------------
+# 4. Generated build output and temporary test output
+# -----------------------------------------------------------------------------
+# Gradle caches and generated output. Safe to regenerate.
+.gradle/
+build/
+**/build/
+.kotlin/
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Built artefacts
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Test, lint and coverage output
+test-results/
+test-output/
+coverage/
+lint-results*.xml
+lint-results*.html
+lint-baseline.xml.tmp
+*.hprof
+
+
+# -----------------------------------------------------------------------------
+# 5. Gradle wrapper: INTENTIONALLY KEPT
+# -----------------------------------------------------------------------------
+# The Gradle wrapper is required for reproducible builds and must be committed.
+# These negations make that explicit in case a broader rule above ever matches.
+!gradlew
+!gradlew.bat
+!gradle/
+!gradle/wrapper/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+
+# -----------------------------------------------------------------------------
+# 6. Real customer data, inspection photographs and local test data
+# -----------------------------------------------------------------------------
+# These folders are for LOCAL USE ONLY. Real customer, workshop and vehicle
+# information, real inspection records and private inspection photographs
+# must never be published. Folder names are PROPOSED. [TO BE CONFIRMED]
+local-data/
+local_data/
+private-data/
+private_data/
+customer-data/
+customer_data/
+customers/
+workshop-data/
+inspection-records/
+inspection-photos/
+inspection_photos/
+local-test-data/
+local_test_data/
+test-data-local/
+photos-private/
+exports-private/
+
+# Files explicitly marked as private or local by name
+*.private.*
+*.local.*
+*-private.*
+*_private.*
+
+
+# -----------------------------------------------------------------------------
+# 7. Local databases
+# -----------------------------------------------------------------------------
+# Local databases and database backups
+*.db
+*.sqlite
+*.sqlite3
+*.realm
+
+
+# -----------------------------------------------------------------------------
+# 8. Firebase local development output
+# -----------------------------------------------------------------------------
+# Firebase local development output
+.firebase/
+firebase-debug.log
+
+
+# -----------------------------------------------------------------------------
+# 9. Categories that require REVIEW before publication (NOT ignored)
+# -----------------------------------------------------------------------------
+# The following are deliberately NOT ignored, because they are not all private
+# and many are legitimate project content. Before committing any of them, the
+# project owner must confirm they are approved for public release:
+#
+#   - Images and screenshots (check for identifiable vehicles, number plates,
+#     people, locations, and identifying EXIF/metadata such as GPS position).
+#   - Datasets (*.csv, *.json, *.xlsx, etc.): check for personal, customer or
+#     vehicle-identifying information and for licence/consent to publish.
+#   - Machine-learning model files (*.tflite, *.onnx, *.pt, *.pb, etc.): check
+#     training data provenance, licensing and confidentiality.
+#   - Third-party material (fonts, libraries, datasets, images): check the
+#     licence permits redistribution.
+#   - Exported reports and PDFs: check they contain no real customer data.
+#
+# Research documents, approved documentation and legitimate source code are
+# NOT ignored by this file.
