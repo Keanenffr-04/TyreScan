@@ -1,4 +1,4 @@
-﻿---
+---
 name: Development Task
 about: Define an approved development task with clear requirements and testing expectations.
 title: 'Task:'
